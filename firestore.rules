@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // "linklist" must match VITE_APP_NAME
+    match /linklist/data {
+      function isAdmin() {
+        return request.auth != null &&
+          exists(/databases/$(database)/documents/linklist/data/admins/$(request.auth.uid));
+      }
+      match /categories/{id} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+      match /links/{id} {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+      // add admins only from the Firebase console
+      match /admins/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
