@@ -1,4 +1,4 @@
-const CACHE = 'shell-v1'
+const CACHE = 'shell-v2'
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     const html = await (await fetch('/')).text()
@@ -18,7 +18,10 @@ self.addEventListener('fetch', e => {
     if (res.ok && (key === '/') === !!res.headers.get('content-type')?.includes('text/html')) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)) }
     return res
   })
-  e.respondWith(url.pathname.startsWith('/assets/')
-    ? caches.match(request).then(hit => hit || network())
-    : network().catch(() => caches.match(key)))
+  if (url.pathname.startsWith('/assets/')) return e.respondWith(caches.match(request, { ignoreVary: true }).then(hit => hit || network()))
+  // On a weak connection, open the saved copy after 3 seconds instead of hanging
+  const net = network()
+  const slow = new Promise(done => setTimeout(done, 3000)).then(() => caches.match(key, { ignoreVary: true })).then(hit => hit || net)
+  e.waitUntil(net.catch(() => {}))
+  e.respondWith(Promise.race([net, slow]).catch(() => caches.match(key, { ignoreVary: true })))
 })
