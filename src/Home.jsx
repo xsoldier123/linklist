@@ -1,3 +1,6 @@
+import Icon from './Icon'
+import { faArrowUpRightFromSquare, faCheck, faCircleInfo, faCopy, faFolder, faMagnifyingGlass, faTag, faXmark } from '@fortawesome/free-solid-svg-icons'
+import Install from './Install'
 import { useEffect, useRef, useState } from 'react'
 import { APP, loadData, matches } from './firebase.js'
 import Theme from './Theme.jsx'
@@ -42,19 +45,19 @@ export default function Home() {
 
   const actions = (l) => (
     <>
-      <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn">Open</a>
-      <button onClick={() => copy(l)} className="btn-alt">{copied === l.id ? 'Copied' : 'Copy'}</button>
+      <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn"><Icon i={faArrowUpRightFromSquare} /> Open</a>
+      <button onClick={() => copy(l)} className="btn-alt"><Icon i={copied === l.id ? faCheck : faCopy} /> {copied === l.id ? 'Copied' : 'Copy'}</button>
     </>
   )
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-3xl font-extrabold tracking-tight">Link List</h1>
-        <Theme />
+        <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight"><img src="/icon.svg" alt="" className="size-8" />Link List</h1>
+        <div className="flex items-center gap-2"><Install className="btn-alt" /><Theme /></div>
       </header>
-      <input type="search" className="input mt-4" placeholder="Search title, link or tag"
-        value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="relative min-w-0 flex-1 mt-4"><Icon i={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="search" className="input pl-10" placeholder="Search title, link or tag"
+        value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <nav className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {[{ id: '', name: 'All' }, ...categories].map((c) => (
           <button key={c.id} onClick={() => setCat(c.id)}
@@ -77,15 +80,12 @@ export default function Home() {
               </div>
               <button onClick={() => setInfo(l)} aria-label={`Details for ${l.title}`} title="Details"
                 className="btn-alt grid size-9 shrink-0 place-items-center rounded-full p-0">
-                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 11v5M12 8h.01" />
-                </svg>
+                <Icon i={faCircleInfo} />
               </button>
             </div>
             <div className="mt-3 flex items-center gap-2">
               {actions(l)}
-              <span className={`ml-auto min-w-0 truncate text-sm ${muted}`}>{categoryName(l)}</span>
+              <span className={`ml-auto min-w-0 truncate text-sm ${muted}`}>{categoryName(l) && <Icon i={faFolder} />} {categoryName(l)}</span>
             </div>
           </li>
         ))}
@@ -120,16 +120,16 @@ function Info({ link, category, onClose, onTag, children }) {
           <dd className="flex flex-wrap gap-2">
             {link.tags?.length
               ? link.tags.map((t) => (
-                <button key={t} onClick={() => onTag(t)} className="rounded border border-slate-300 px-2 dark:border-slate-700">#{t}</button>
+                <button key={t} onClick={() => onTag(t)} className="rounded border border-slate-300 px-2 dark:border-slate-700"><Icon i={faTag} /> {t}</button>
               ))
               : 'None'}
           </dd>
           <dt className={muted}>Added</dt>
           <dd>{new Date(link.createdAt).toLocaleDateString()}</dd>
         </dl>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {children}
-          <button onClick={() => box.current.close()} className="btn-alt ml-auto">Close</button>
+          <button onClick={() => box.current.close()} className="btn-alt ml-auto"><Icon i={faXmark} /> Close</button>
         </div>
       </div>
     </dialog>

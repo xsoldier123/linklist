@@ -10,7 +10,7 @@
 
 @layer components {
   .input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900; }
-  .btn { @apply inline-block rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50; }
-  .btn-alt { @apply inline-block rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50; }
+  .btn-alt { @apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-900; }
   .box { @apply rounded-lg border border-slate-300 p-3 dark:border-slate-700; }
 }
