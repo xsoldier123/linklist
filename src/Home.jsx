@@ -1,5 +1,4 @@
 import Icon from './Icon'
-import { faArrowUpRightFromSquare, faCheck, faCircleInfo, faCopy, faFolder, faMagnifyingGlass, faTag, faXmark } from '@fortawesome/free-solid-svg-icons'
 import Install from './Install'
 import { useEffect, useRef, useState } from 'react'
 import { APP, loadData, matches } from './firebase.js'
@@ -45,8 +44,8 @@ export default function Home() {
 
   const actions = (l) => (
     <>
-      <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn"><Icon i={faArrowUpRightFromSquare} /> Open</a>
-      <button onClick={() => copy(l)} className="btn-alt"><Icon i={copied === l.id ? faCheck : faCopy} /> {copied === l.id ? 'Copied' : 'Copy'}</button>
+      <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn"><Icon name="open" /> Open</a>
+      <button onClick={() => copy(l)} className="btn-alt"><Icon name={copied === l.id ? 'check' : 'copy'} /> {copied === l.id ? 'Copied' : 'Copy'}</button>
     </>
   )
 
@@ -56,7 +55,7 @@ export default function Home() {
         <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight"><img src="/icon.svg" alt="" className="size-8" />Link List</h1>
         <div className="flex items-center gap-2"><Install className="btn-alt" /><Theme /></div>
       </header>
-      <div className="relative min-w-0 flex-1 mt-4"><Icon i={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="search" className="input pl-10" placeholder="Search title, link or tag"
+      <div className="relative min-w-0 flex-1 mt-4"><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="search" className="input pl-10" placeholder="Search title, link or tag"
         value={q} onChange={(e) => setQ(e.target.value)} /></div>
       <nav className="mt-3 flex gap-2 overflow-x-auto pb-1">
         {[{ id: '', name: 'All' }, ...categories].map((c) => (
@@ -80,12 +79,12 @@ export default function Home() {
               </div>
               <button onClick={() => setInfo(l)} aria-label={`Details for ${l.title}`} title="Details"
                 className="btn-alt grid size-9 shrink-0 place-items-center rounded-full p-0">
-                <Icon i={faCircleInfo} />
+                <Icon name="info" />
               </button>
             </div>
             <div className="mt-3 flex items-center gap-2">
               {actions(l)}
-              <span className={`ml-auto min-w-0 truncate text-sm ${muted}`}>{categoryName(l) && <Icon i={faFolder} />} {categoryName(l)}</span>
+              <span className={`ml-auto min-w-0 truncate text-sm ${muted}`}>{categoryName(l) && <Icon name="folder" />} {categoryName(l)}</span>
             </div>
           </li>
         ))}
@@ -120,7 +119,7 @@ function Info({ link, category, onClose, onTag, children }) {
           <dd className="flex flex-wrap gap-2">
             {link.tags?.length
               ? link.tags.map((t) => (
-                <button key={t} onClick={() => onTag(t)} className="rounded border border-slate-300 px-2 dark:border-slate-700"><Icon i={faTag} /> {t}</button>
+                <button key={t} onClick={() => onTag(t)} className="rounded border border-slate-300 px-2 dark:border-slate-700"><Icon name="tag" /> {t}</button>
               ))
               : 'None'}
           </dd>
@@ -129,7 +128,7 @@ function Info({ link, category, onClose, onTag, children }) {
         </dl>
         <div className="flex flex-wrap gap-2">
           {children}
-          <button onClick={() => box.current.close()} className="btn-alt ml-auto"><Icon i={faXmark} /> Close</button>
+          <button onClick={() => box.current.close()} className="btn-alt ml-auto"><Icon name="close" /> Close</button>
         </div>
       </div>
     </dialog>

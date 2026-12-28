@@ -1,5 +1,4 @@
 import Icon from './Icon'
-import { faDesktop, faMoon, faSun } from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useState } from 'react'
 
 const system = matchMedia('(prefers-color-scheme: dark)')
@@ -24,7 +23,7 @@ export default function Theme() {
       {['system', 'light', 'dark'].map((t) => (
         <button key={t} onClick={() => setTheme(t)} aria-pressed={theme === t} aria-label={`${t} theme`} title={`${t} theme`}
           className={`rounded px-2.5 py-1.5 capitalize ${theme === t ? 'bg-blue-700 text-white' : ''}`}>
-          <Icon i={{ system: faDesktop, light: faSun, dark: faMoon }[t]} />
+          <Icon name={{ system: 'monitor', light: 'sun', dark: 'moon' }[t]} />
         </button>
       ))}
     </div>

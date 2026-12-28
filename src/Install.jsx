@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from 'react'
-import { faDownload } from '@fortawesome/free-solid-svg-icons'
 import Icon from './Icon'
 
 let deferred = null
@@ -19,5 +18,5 @@ export default function Install({ className }) {
     await event.prompt()
     set(null)
   }
-  return <button type="button" className={className} onClick={install}><Icon i={faDownload} /> Install app</button>
+  return <button type="button" className={className} onClick={install}><Icon name="download" /> Install app</button>
 }

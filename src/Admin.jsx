@@ -1,6 +1,4 @@
 import Icon from './Icon'
-import { faFloppyDisk, faHouse, faMagnifyingGlass, faPen, faPlus, faRightFromBracket, faRightToBracket, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons'
-import { faGoogle } from '@fortawesome/free-brands-svg-icons'
 import Install from './Install'
 import { useEffect, useState } from 'react'
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup,
@@ -30,7 +28,7 @@ export default function Admin() {
       <h1 className="text-xl font-bold">Not an admin yet</h1>
       <p className="mt-2 text-sm">Add this UID as an admin in Firestore, then reload.</p>
       <code className="mt-2 block select-all break-all rounded bg-slate-100 p-3 dark:bg-slate-800">{user.uid}</code>
-      <button onClick={() => signOut(auth)} className="btn mt-3"><Icon i={faRightFromBracket} /> Sign out</button>
+      <button onClick={() => signOut(auth)} className="btn mt-3"><Icon name="logout" /> Sign out</button>
     </main>
   )
   return <Dashboard />
@@ -51,10 +49,10 @@ function Login() {
       }}>
         <input className="input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input className="input" type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <button className="btn w-full"><Icon i={faRightToBracket} /> Sign in</button>
+        <button className="btn w-full"><Icon name="login" /> Sign in</button>
       </form>
       <button className="btn-alt mt-3 w-full" onClick={() => run(signInWithPopup(auth, new GoogleAuthProvider()))}>
-        <Icon i={faGoogle} /> Sign in with Google
+        <Icon name="globe" /> Sign in with Google
       </button>
       <button className="mt-3 text-sm underline" onClick={() =>
         email ? run(sendPasswordResetEmail(auth, email), 'Reset email sent') : setMsg('Type your email first')}>
@@ -123,8 +121,8 @@ function Dashboard() {
         <div className="flex flex-wrap items-center gap-2">
           <Theme />
           <Install className="btn-alt" />
-          <a href="/" className="btn-alt"><Icon i={faHouse} /> View site</a>
-          <button onClick={() => signOut(auth)} className="btn-alt"><Icon i={faRightFromBracket} /> Sign out</button>
+          <a href="/" className="btn-alt"><Icon name="home" /> View site</a>
+          <button onClick={() => signOut(auth)} className="btn-alt"><Icon name="logout" /> Sign out</button>
         </div>
       </header>
       {msg && <p className="text-red-700 dark:text-red-400">{msg}</p>}
@@ -138,22 +136,22 @@ function Dashboard() {
           {data.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         <input {...field('tags')} placeholder="Tags, separated by commas" />
-        <button className="btn" disabled={busy}><Icon i={faFloppyDisk} /> Save link</button>
-        {form.id && <button type="button" onClick={() => setForm(blank)} className="btn-alt ml-2"><Icon i={faXmark} /> Cancel</button>}
+        <button className="btn" disabled={busy}><Icon name="save" /> Save link</button>
+        {form.id && <button type="button" onClick={() => setForm(blank)} className="btn-alt ml-2"><Icon name="close" /> Cancel</button>}
       </form>
 
       <section>
         <h2 className="font-semibold">Categories</h2>
         <form onSubmit={addCategory} className="mt-2 flex gap-2">
           <input className="input" placeholder="New category" value={catName} onChange={(e) => setCatName(e.target.value)} />
-          <button className="btn" disabled={busy}><Icon i={faPlus} /> Add</button>
+          <button className="btn" disabled={busy}><Icon name="plus" /> Add</button>
         </form>
         <ul className="mt-2 space-y-2">
           {data.categories.map((c) => (
             <li key={c.id} className="box flex gap-4">
               <span className="min-w-0 flex-1 truncate">{c.name}</span>
-              <button onClick={() => renameCategory(c)} className="underline"><Icon i={faPen} /> Edit</button>
-              <button onClick={() => remove('categories', c.id)} className="text-red-700 dark:text-red-400"><Icon i={faTrash} /> Delete</button>
+              <button onClick={() => renameCategory(c)} className="underline"><Icon name="edit" /> Edit</button>
+              <button onClick={() => remove('categories', c.id)} className="text-red-700 dark:text-red-400"><Icon name="trash" /> Delete</button>
             </li>
           ))}
         </ul>
@@ -161,7 +159,7 @@ function Dashboard() {
 
       <section>
         <h2 className="font-semibold">Links</h2>
-        <div className="relative min-w-0 flex-1 mt-2"><Icon i={faMagnifyingGlass} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="search" className="input pl-10" placeholder="Search links" value={q} onChange={(e) => setQ(e.target.value)} /></div>
+        <div className="relative min-w-0 flex-1 mt-2"><Icon name="search" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input type="search" className="input pl-10" placeholder="Search links" value={q} onChange={(e) => setQ(e.target.value)} /></div>
         <ul className="mt-2 space-y-2">
           {data.links.filter((l) => matches(l, q)).map((l) => (
             <li key={l.id} className="box flex items-center gap-4">
@@ -172,8 +170,8 @@ function Dashboard() {
               <button className="underline" onClick={() => {
                 setForm({ ...l, tags: (l.tags || []).join(', ') })
                 scrollTo(0, 0)
-              }}><Icon i={faPen} /> Edit</button>
-              <button onClick={() => remove('links', l.id)} className="text-red-700 dark:text-red-400"><Icon i={faTrash} /> Delete</button>
+              }}><Icon name="edit" /> Edit</button>
+              <button onClick={() => remove('links', l.id)} className="text-red-700 dark:text-red-400"><Icon name="trash" /> Delete</button>
             </li>
           ))}
         </ul>
